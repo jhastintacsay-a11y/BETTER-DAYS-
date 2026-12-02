@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10231f">
+<title>Better Days — Your Personal Growth Space</title>
+<style>
+:root{--bg:#f4f6f1;--paper:#fff;--ink:#182923;--muted:#718078;--green:#285b49;--mint:#dcebe1;--gold:#e7bd72;--line:#e7ece6;--shadow:0 12px 35px rgba(27,55,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.shell{max-width:1160px;margin:auto;padding:26px 22px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}
+.brand{display:flex;align-items:center;gap:11px}.mark{width:42px;height:42px;border-radius:14px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:21px}
+.brand strong{display:block;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted)}
+.date-pill{background:#e9eee8;border-radius:999px;padding:9px 14px;color:#53655b;font-size:13px}
+.hero{background:linear-gradient(120deg,#173c31,#285b49 70%,#3b735b);color:#fff;border-radius:25px;padding:34px;display:grid;grid-template-columns:1.5fr .8fr;gap:25px;align-items:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border:1px solid #ffffff22;border-radius:50%;right:8%;top:-135px;box-shadow:0 0 0 35px #ffffff0c,0 0 0 70px #ffffff08}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#c5ddce;font-weight:700}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.12;margin:10px 0 12px;max-width:570px;letter-spacing:-1.2px}
+.hero p{color:#dce9e0;max-width:560px;margin:0 0 20px}.quote{border-left:2px solid var(--gold);padding:7px 0 7px 15px;color:#f4e8d1;font-size:14px;max-width:500px}
+.hero-side{z-index:1;justify-self:end;text-align:center;background:#ffffff12;border:1px solid #ffffff25;border-radius:22px;padding:20px;min-width:190px}
+.ring{width:112px;height:112px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;background:conic-gradient(var(--gold) var(--progress,0%),#ffffff25 0);position:relative}
+.ring:before{content:"";position:absolute;inset:8px;background:#285b49;border-radius:50%}.ring b{position:relative;font-size:27px}.hero-side small{color:#d8e8dd}
+.tabs{display:flex;gap:8px;overflow:auto;padding:18px 0 15px}.tab{border:1px solid var(--line);background:var(--paper);color:#65746c;border-radius:999px;padding:9px 15px;white-space:nowrap}.tab.active{background:var(--green);border-color:var(--green);color:#fff}
+.layout{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.stack{display:grid;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:21px;box-shadow:var(--shadow)}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.card h2{font-size:18px;margin:0 0 3px;letter-spacing:-.3px}.sub{color:var(--muted);font-size:13px;margin:0}.tag{font-size:11px;color:var(--green);background:var(--mint);border-radius:999px;padding:5px 9px;font-weight:700}
+.task-list{display:grid;gap:9px}.task{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line);border-radius:13px;transition:.2s}.task.done{background:#f5faf5}.task input{width:18px;height:18px;accent-color:var(--green)}.task label{flex:1}.task.done label{text-decoration:line-through;color:#839087}.task small{color:var(--muted);font-size:12px}
+.progressbar{height:8px;background:#edf1ec;border-radius:99px;overflow:hidden;margin-top:15px}.progressbar span{display:block;height:100%;background:#5b8d70;width:0%;border-radius:99px;transition:width .25s}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:11px;background:var(--green);color:white;padding:10px 14px;font-weight:650}.btn.secondary{background:#edf3ed;color:var(--green)}.btn.ghost{background:transparent;color:var(--green);padding:7px}.btn:focus,input:focus,textarea:focus,select:focus{outline:3px solid #b8d8c5;outline-offset:2px}
+input[type=time],input[type=text],input[type=number],textarea,select{border:1px solid #dfe7df;border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);width:100%}
+.field{display:grid;gap:5px;flex:1;min-width:120px}.field label{font-size:12px;color:var(--muted);font-weight:650}
+.schedule{display:grid;gap:10px}.schedule-item{display:grid;grid-template-columns:74px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.schedule-item:last-child{border:0}.time{font-weight:750;color:var(--green);font-size:13px}.schedule-item strong{font-size:14px;display:block}.schedule-item small{color:var(--muted)}
+.habit-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.habit{padding:13px;border:1px solid var(--line);border-radius:14px}.habit .emoji{font-size:21px}.habit strong{display:block;margin:5px 0 1px}.habit small{color:var(--muted)}
+.mood-row{display:flex;gap:8px;flex-wrap:wrap}.mood{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:20px}.mood.selected{border-color:var(--green);background:var(--mint)}.mood span{display:block;font-size:10px;color:var(--muted)}
+textarea{resize:vertical;min-height:100px}.note{background:#f6f8f4;border-radius:13px;padding:13px;color:#52645a;font-size:13px}
+.hidden{display:none!important}.section-page{display:grid;gap:18px}.sleep-result{font-size:13px;color:var(--green);font-weight:650;margin-top:10px}.footer{text-align:center;color:#8a968e;font-size:12px;margin-top:25px}
+@media(max-width:780px){.hero{grid-template-columns:1fr;padding:25px}.hero-side{justify-self:start;display:flex;align-items:center;gap:14px;text-align:left;min-width:0}.ring{width:78px;height:78px;flex:none;margin:0}.ring b{font-size:21px}.layout{grid-template-columns:1fr}.shell{padding:18px 14px 45px}}
+@media(max-width:420px){.date-pill{font-size:11px}.habit-grid{grid-template-columns:1fr 1fr}.card{padding:17px}.schedule-item{grid-template-columns:62px 1fr auto;gap:7px}}
+</style>
+
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Better Days">
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="mark">✦</div><div><strong>BETTER DAYS</strong><small>A little better, one day at a time</small></div></div><div class="row" style="justify-content:flex-end"><button class="btn secondary" id="installBtn" style="display:none;padding:8px 11px">Install app</button><div class="date-pill" id="today"></div></div></header>
+<section class="hero">
+ <div><div class="eyebrow">Your personal growth space</div><h1>You don't need a perfect life. Just a healthier next step.</h1><p>Build routines that support your energy, confidence, relationships and peace of mind. Progress can be quiet. It still counts.</p><div class="quote" id="dailyQuote">“You can begin again without being hard on yourself.”</div></div>
+ <div class="hero-side"><div class="ring" id="heroRing"><b id="percent">0%</b></div><div><strong>Today's progress</strong><br><small id="progressText">Every small step matters.</small></div></div>
+</section>
+<nav class="tabs" aria-label="Sections">
+ <button class="tab active" data-page="todayPage">Today</button><button class="tab" data-page="routinePage">My routine</button><button class="tab" data-page="growthPage">Life balance</button><button class="tab" data-page="journalPage">Mind & journal</button>
+</nav>
+<main>
+<section id="todayPage" class="section-page">
+ <div class="layout">
+  <div class="stack">
+   <article class="card"><div class="card-head"><div><h2>Today's gentle checklist</h2><p class="sub">Choose what feels realistic today. You can change it anytime.</p></div><span class="tag">DAILY</span></div><div class="task-list" id="taskList"></div><div class="progressbar"><span id="bar"></span></div></article>
+   <article class="card"><div class="card-head"><div><h2>How are you feeling?</h2><p class="sub">No right or wrong answer. Check in without judging yourself.</p></div></div><div class="mood-row" id="moods"><button class="mood" data-mood="Low">😔<span>Low</span></button><button class="mood" data-mood="Okay">😐<span>Okay</span></button><button class="mood" data-mood="Good">🙂<span>Good</span></button><button class="mood" data-mood="Great">😄<span>Great</span></button><button class="mood" data-mood="Unsure">🌧️<span>Unsure</span></button></div><p class="sub" id="moodSaved" style="margin-top:10px">Your check-in stays on this device.</p></article>
+  </div>
+  <div class="stack">
+   <article class="card"><div class="card-head"><div><h2>A kind reminder</h2><p class="sub">Read this when you need a reset.</p></div>✧</div><p style="font-size:17px;line-height:1.55;margin:0 0 12px">You are allowed to be a work in progress. Rest is not failure, asking for help is not weakness, and one difficult day does not erase your effort.</p><div class="note">Try focusing on what you can do next, not everything you wish you had done already.</div></article>
+   <article class="card"><div class="card-head"><div><h2>Small wins</h2><p class="sub">Write down one thing you did well today.</p></div></div><textarea id="win" placeholder="It could be getting out of bed, trying again, or being kind..."></textarea><div class="row" style="justify-content:flex-end;margin-top:9px"><button class="btn" id="saveWin">Save today's win</button></div><p class="sub" id="winStatus" aria-live="polite"></p></article>
+  </div>
+ </div>
+</section>
+<section id="routinePage" class="section-page hidden">
+ <div class="layout">
+  <article class="card"><div class="card-head"><div><h2>A balanced daily rhythm</h2><p class="sub">A flexible example—not a strict timetable. Adjust it around school, family and your needs.</p></div><span class="tag">SAMPLE</span></div>
+   <div class="schedule">
+    <div class="schedule-item"><div class="time">Morning</div><div><strong>Wake up gently</strong><small>Get some daylight, drink water, wash up and eat something nourishing.</small></div><span>☀️</span></div>
+    <div class="schedule-item"><div class="time">Daytime</div><div><strong>Study or focused work</strong><small>Pick one priority. Take short breaks to stretch and rest your eyes.</small></div><span>📚</span></div>
+    <div class="schedule-item"><div class="time">Afternoon</div><div><strong>Move in a way you enjoy</strong><small>Walk, dance, play a sport, cycle or do gentle mobility—no need to overdo it.</small></div><span>🌿</span></div>
+    <div class="schedule-item"><div class="time">Evening</div><div><strong>Connect and recharge</strong><small>Spend time with people you trust, enjoy a hobby and prepare for tomorrow.</small></div><span>🤝</span></div>
+    <div class="schedule-item"><div class="time">Night</div><div><strong>Slow down for sleep</strong><small>Dim screens, do something calming and aim for a consistent bedtime.</small></div><span>🌙</span></div>
+   </div>
+  </article>
+  <div class="stack">
+   <article class="card"><div class="card-head"><div><h2>Sleep planner</h2><p class="sub">For teens, a common sleep target is 8–10 hours each night.</p></div></div><div class="field"><label for="bed">Planned bedtime</label><input type="time" id="bed" value="22:00"></div><div class="field" style="margin-top:10px"><label for="wake">Planned wake-up</label><input type="time" id="wake" value="06:30"></div><div class="sleep-result" id="sleepResult">That gives you 8.5 hours.</div><p class="sub" style="margin-top:8px">The goal is a routine that leaves you rested—not perfection. Your sleep needs may vary.</p></article>
+   <article class="card"><div class="card-head"><div><h2>Movement ideas</h2><p class="sub">Choose something enjoyable and comfortable.</p></div></div><div class="task-list"><div class="task">🚶 A relaxed walk outdoors</div><div class="task">🎵 Dance to a few favourite songs</div><div class="task">🏸 Play a sport or active game</div><div class="task">🧘 Gentle stretching or mobility</div></div><p class="sub" style="margin-top:12px">Take breaks when needed. Movement should support your wellbeing, not be punishment.</p></article>
+  </div>
+ </div>
+</section>
+<section id="growthPage" class="section-page hidden">
+ <div class="layout">
+  <article class="card"><div class="card-head"><div><h2>Life balance check-in</h2><p class="sub">There is more to a good life than productivity.</p></div></div><div class="habit-grid">
+   <div class="habit"><div class="emoji">🧠</div><strong>Mind</strong><small>Learn, reflect, take breaks and ask for support.</small></div>
+   <div class="habit"><div class="emoji">💚</div><strong>Body</strong><small>Rest, eat regularly, hydrate and enjoy movement.</small></div>
+   <div class="habit"><div class="emoji">🫶</div><strong>Relationships</strong><small>Make time for people who respect and encourage you.</small></div>
+   <div class="habit"><div class="emoji">🎯</div><strong>Purpose</strong><small>Set meaningful goals and take small steps.</small></div>
+   <div class="habit"><div class="emoji">🌱</div><strong>Growth</strong><small>Stay curious. Mistakes are part of learning.</small></div>
+   <div class="habit"><div class="emoji">🎨</div><strong>Joy</strong><small>Keep hobbies, play and moments just for fun.</small></div>
+   <div class="habit"><div class="emoji">🧹</div><strong>Environment</strong><small>Make one small space calmer or easier to use.</small></div>
+   <div class="habit"><div class="emoji">📵</div><strong>Digital balance</strong><small>Take breaks from scrolling and protect your attention.</small></div>
+  </div></article>
+  <div class="stack">
+   <article class="card"><div class="card-head"><div><h2>One goal for this week</h2><p class="sub">Keep it small enough to begin.</p></div></div><div class="field"><label for="goal">My goal</label><input id="goal" type="text" placeholder="Example: take a short walk after school"></div><div class="field" style="margin-top:10px"><label for="step">My first small step</label><input id="step" type="text" placeholder="Example: put my shoes by the door"></div><button class="btn" id="saveGoal" style="margin-top:12px">Save my goal</button><div class="note" id="goalDisplay" style="margin-top:12px">Your goal will appear here.</div></article>
+   <article class="card"><div class="card-head"><div><h2>Reset your space</h2><p class="sub">A few small things can make tomorrow easier.</p></div></div><div class="task-list"><div class="task">🧺 Put away a few things</div><div class="task">🎒 Prepare what you need tomorrow</div><div class="task">📝 Write down one priority</div><div class="task">🌬️ Take a quiet breathing break</div></div></article>
+  </div>
+ </div>
+</section>
+<section id="journalPage" class="section-page hidden">
+ <div class="layout">
+  <article class="card"><div class="card-head"><div><h2>Mind journal</h2><p class="sub">You don't have to make every thought sound positive. Be honest and kind to yourself.</p></div><span class="tag">PRIVATE ON THIS DEVICE</span></div>
+   <div class="field"><label for="journal">What's on your mind today?</label><textarea id="journal" rows="7" placeholder="What felt difficult? What helped? What do you need right now?"></textarea></div>
+   <div class="field" style="margin-top:12px"><label for="gratitude">Something I'm grateful for (big or small)</label><input id="gratitude" type="text" placeholder="A person, a moment, a meal, a little progress..."></div>
+   <div class="field" style="margin-top:12px"><label for="tomorrow">One thing I want to remember tomorrow</label><input id="tomorrow" type="text" placeholder="A gentle reminder to myself..."></div>
+   <div class="row" style="justify-content:flex-end;margin-top:13px"><button class="btn" id="saveJournal">Save entry</button></div><p class="sub" id="journalStatus" aria-live="polite"></p>
+  </article>
+  <div class="stack"><article class="card"><h2>When your mind feels crowded</h2><p class="sub" style="margin:8px 0 13px">Try a small reset:</p><ol style="padding-left:20px;color:#52645a"><li>Pause and notice what you're feeling.</li><li>Take a few slow, comfortable breaths.</li><li>Name one thing you can control right now.</li><li>Choose one manageable next step.</li><li>Reach out to someone you trust if things feel heavy.</li></ol></article>
+  <article class="card"><h2>Words to keep</h2><p style="font-size:17px;margin-bottom:0">“I can take responsibility for my growth without treating myself like an enemy.”</p></article>
+  <article class="card"><h2>Your data</h2><p class="sub">Your entries are saved in this browser on this device. They are not uploaded anywhere. Clearing browser data may erase them.</p><button class="btn secondary" id="exportData">Export my entries</button> <button class="btn ghost" id="clearData">Clear saved data</button></article></div>
+ </div>
+</section>
+</main>
+<div class="footer">BETTER DAYS · Small steps count. Rest counts, too.</div>
+</div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const todayKey=new Date().toLocaleDateString('en-CA');
+const storeKey='betterDays_v1';
+let data={};try{data=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){data={}}
+function persist(){localStorage.setItem(storeKey,JSON.stringify(data))}
+const tasks=[
+ ['Wake up and get some daylight','A gentle start'],
+ ['Eat regular, nourishing meals','Fuel and care'],
+ ['Drink water throughout the day','Hydration'],
+ ['Move in a way I enjoy','No pressure, just movement'],
+ ['Make progress on one priority','Focus'],
+ ['Connect with someone or do something fun','Relationships and joy'],
+ ['Take a screen or quiet break','Reset'],
+ ['Wind down for a good night’s sleep','Rest']
+];
+$('#today').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+const quotes=['You can begin again without being hard on yourself.','Slow progress is still progress.','You deserve the same patience you give other people.','A difficult day is not a failed life.','Build a life that feels good to live, not just one that looks good.'];
+$('#dailyQuote').textContent='“'+quotes[new Date().getDate()%quotes.length]+'”';
+function getDay(){if(!data.days)data.days={};if(!data.days[todayKey])data.days[todayKey]={tasks:[],mood:'',win:''};return data.days[todayKey]}
+function renderTasks(){let day=getDay();$('#taskList').innerHTML='';tasks.forEach((t,i)=>{let div=document.createElement('div');div.className='task'+(day.tasks.includes(i)?' done':'');let cb=document.createElement('input');cb.type='checkbox';cb.checked=day.tasks.includes(i);cb.id='t'+i;cb.addEventListener('change',()=>{let d=getDay();d.tasks=cb.checked?[...d.tasks,i]:d.tasks.filter(x=>x!==i);persist();renderTasks()});let lab=document.createElement('label');lab.htmlFor='t'+i;lab.textContent=t[0];let sm=document.createElement('small');sm.textContent=t[1];div.append(cb,lab,sm);$('#taskList').append(div)});let n=day.tasks.length,p=Math.round(n/tasks.length*100);$('#bar').style.width=p+'%';$('#percent').textContent=p+'%';$('#heroRing').style.setProperty('--progress',p+'%');$('#progressText').textContent=n===tasks.length?'You showed up for yourself today.':n+' of '+tasks.length+' small steps';}
+renderTasks();
+if(getDay().mood){$$('.mood').forEach(b=>b.classList.toggle('selected',b.dataset.mood===getDay().mood));$('#moodSaved').textContent='Today you checked in as: '+getDay().mood+'.'}
+$$('.mood').forEach(b=>b.addEventListener('click',()=>{getDay().mood=b.dataset.mood;persist();$$('.mood').forEach(x=>x.classList.toggle('selected',x===b));$('#moodSaved').textContent='Saved. Thanks for checking in with yourself.'}));
+$('#win').value=getDay().win||'';$('#saveWin').onclick=()=>{getDay().win=$('#win').value;persist();$('#winStatus').textContent='Saved for today. Give yourself credit for it.'};
+$$('.tab').forEach(b=>b.onclick=()=>{$$('.tab').forEach(x=>x.classList.toggle('active',x===b));$$('.section-page').forEach(p=>p.classList.toggle('hidden',p.id!==b.dataset.page));window.scrollTo({top:0,behavior:'smooth'})});
+function sleepCalc(){let a=$('#bed').value,b=$('#wake').value;if(!a||!b)return;let [ah,am]=a.split(':').map(Number),[bh,bm]=b.split(':').map(Number);let mins=(bh*60+bm)-(ah*60+am);if(mins<=0)mins+=1440;let h=mins/60;$('#sleepResult').textContent='That gives you '+(Number.isInteger(h)?h:h.toFixed(1))+' hours'+(h>=8&&h<=10?' — within the common teen sleep recommendation.':h<8?' — consider whether an earlier bedtime could help.':' — see how rested you feel and adjust as needed.');data.sleep={bed:a,wake:b};persist()}
+if(data.sleep){$('#bed').value=data.sleep.bed;$('#wake').value=data.sleep.wake}$('#bed').onchange=sleepCalc;$('#wake').onchange=sleepCalc;sleepCalc();
+if(data.goal){$('#goal').value=data.goal.goal||'';$('#step').value=data.goal.step||'';showGoal()}
+function showGoal(){let g=data.goal||{};$('#goalDisplay').textContent=g.goal?'This week: '+g.goal+' | First step: '+(g.step||'Choose one small action.'):'Your goal will appear here.'}
+$('#saveGoal').onclick=()=>{data.goal={goal:$('#goal').value.trim(),step:$('#step').value.trim()};persist();showGoal()};
+if(data.journal){$('#journal').value=data.journal.journal||'';$('#gratitude').value=data.journal.gratitude||'';$('#tomorrow').value=data.journal.tomorrow||''}
+$('#saveJournal').onclick=()=>{data.journal={journal:$('#journal').value,gratitude:$('#gratitude').value,tomorrow:$('#tomorrow').value,date:todayKey};persist();$('#journalStatus').textContent='Your entry is saved on this device.'};
+$('#exportData').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='better-days-backup.json';a.click();URL.revokeObjectURL(url)};
+$('#clearData').onclick=()=>{if(confirm('Clear all Better Days data saved in this browser? This cannot be undone.')){localStorage.removeItem(storeKey);location.reload()}};
+
+// Installable app support. The service worker caches the app shell for offline use.
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => {
+      console.warn("Offline support could not be enabled:", err);
+    });
+  });
+}
+let deferredInstallPrompt = null;
+const installBtn = document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installBtn) installBtn.style.display = "inline-block";
+});
+if (installBtn) {
+  installBtn.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.style.display = "none";
+  });
+}
+window.addEventListener("appinstalled", () => {
+  if (installBtn) installBtn.style.display = "none";
+});
+
+</script>
+</body>
+</html>
